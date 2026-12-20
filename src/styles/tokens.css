@@ -1,0 +1,130 @@
+/* ==========================================================================
+   NEBTRA — Creative Studio Design Tokens
+   Palette & Typography anchored in Nebtra Brand Identity v2.0
+   ========================================================================== */
+
+:root {
+  /* Canonical Brand Swatches */
+  --nebtra-obsidian: #111214;
+  --nebtra-alabaster: #F4F3EF;
+  --nebtra-coral: #FF4D2A;
+  --nebtra-coral-hover: #E63E1D;
+  --nebtra-coral-soft: #FF6B4E;
+  --nebtra-titanium: #A3A8B0;
+  --nebtra-graphite: #1E2024;
+
+  /* Architectural Signature Angle (from Nebtra 4-polygon N mark) */
+  --nebtra-angle: 41deg;
+
+  /* Status */
+  --status-ok: #16A34A;
+  --status-error: #DC2626;
+
+  /* Typography — Unified Space Grotesk System */
+  --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Radii — Modern Editorial Balance */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+
+  /* Custom Motion Curves (Emil Kowalski Craft Curves) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --dur-press: 120ms;
+  --dur-fast: 180ms;
+  --dur-base: 280ms;
+  --dur-slow: 620ms;
+
+  /* Layout */
+  --container-max: 1380px;
+  --container-pad: clamp(18px, 3.2vw, 44px);
+}
+
+/* Light Mode — Default (Warm Alabaster Studio Paper) */
+:root,
+[data-theme="light"] {
+  --bg-canvas: #F4F3EF;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #ECEAE4;
+  --bg-tint: #E7E4DC;
+  --bg-inverted: #111214;
+  --bg-showcase: #111214;
+  --bg-showcase-surface: #181A1E;
+  --bg-showcase-elevated: #202329;
+
+  --ink-primary: #111214;
+  --ink-secondary: #22252A;
+  --ink-muted: #565B65;
+  --ink-faint: #767B85;
+  --ink-on-dark: #F4F3EF;
+  --ink-on-dark-muted: #A3A8B0;
+  --ink-inverted: #F4F3EF;
+
+  --accent: #FF4D2A;
+  --accent-hover: #E63E1D;
+  --accent-ink: #C93314;
+  --accent-glow: rgba(255, 77, 42, 0.16);
+  --accent-soft: rgba(255, 77, 42, 0.08);
+
+  --border-subtle: rgba(17, 18, 20, 0.09);
+  --border-strong: rgba(17, 18, 20, 0.2);
+  --border-on-dark: rgba(244, 243, 239, 0.12);
+
+  --nav-glass: rgba(244, 243, 239, 0.78);
+  --spotlight-color: rgba(255, 77, 42, 0.12);
+  --spotlight-dark: rgba(255, 77, 42, 0.2);
+
+  --shadow-nav: 0 8px 32px rgba(17, 18, 20, 0.06), 0 1px 0 rgba(255, 255, 255, 0.6) inset;
+  --shadow-card: 0 2px 6px rgba(17, 18, 20, 0.04), 0 24px 48px rgba(17, 18, 20, 0.06);
+  --shadow-lens: 0 32px 80px rgba(17, 18, 20, 0.14), 0 2px 8px rgba(17, 18, 20, 0.06);
+  --beam-color: rgba(17, 18, 20, 0.045);
+  --beam-coral: rgba(255, 77, 42, 0.085);
+}
+
+/* Dark Mode — Deep Obsidian Atelier */
+[data-theme="dark"] {
+  --bg-canvas: #111214;
+  --bg-surface: #17191E;
+  --bg-elevated: #1E2024;
+  --bg-tint: #262930;
+  --bg-inverted: #F4F3EF;
+  --bg-showcase: #0C0D0F;
+  --bg-showcase-surface: #14161A;
+  --bg-showcase-elevated: #1D2026;
+
+  --ink-primary: #F4F3EF;
+  --ink-secondary: #D8DAE0;
+  --ink-muted: #A3A8B0;
+  --ink-faint: #777C86;
+  --ink-on-dark: #F4F3EF;
+  --ink-on-dark-muted: #A3A8B0;
+  --ink-inverted: #111214;
+
+  --accent: #FF4D2A;
+  --accent-hover: #E63E1D;
+  --accent-ink: #FF7154;
+  --accent-glow: rgba(255, 77, 42, 0.24);
+  --accent-soft: rgba(255, 77, 42, 0.14);
+
+  --border-subtle: rgba(244, 243, 239, 0.1);
+  --border-strong: rgba(244, 243, 239, 0.22);
+  --border-on-dark: rgba(244, 243, 239, 0.12);
+
+  --nav-glass: rgba(17, 18, 20, 0.78);
+  --spotlight-color: rgba(255, 77, 42, 0.18);
+  --spotlight-dark: rgba(255, 77, 42, 0.22);
+
+  --shadow-nav: 0 12px 36px rgba(0, 0, 0, 0.45), 0 1px 0 rgba(255, 255, 255, 0.06) inset;
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.35), 0 24px 48px rgba(0, 0, 0, 0.4);
+  --shadow-lens: 0 36px 90px rgba(0, 0, 0, 0.58), 0 2px 10px rgba(0, 0, 0, 0.4);
+  --beam-color: rgba(244, 243, 239, 0.035);
+  --beam-coral: rgba(255, 77, 42, 0.12);
+}
