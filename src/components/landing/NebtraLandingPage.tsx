@@ -9,7 +9,6 @@ import './nebtra-landing.css';
 interface NebtraLandingPageProps {
   theme: 'light' | 'dark';
   onToggleTheme: () => void;
-  onOpenBrandSystem: () => void;
 }
 
 const PROCESS_STEPS = [
@@ -63,7 +62,6 @@ const VERIFIED_STATS = [
 export const NebtraLandingPage: React.FC<NebtraLandingPageProps> = ({
   theme,
   onToggleTheme,
-  onOpenBrandSystem,
 }) => {
   const stageTrackRef = useRef<HTMLElement | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -187,15 +185,6 @@ export const NebtraLandingPage: React.FC<NebtraLandingPageProps> = ({
           <div className="nb-header-actions">
             <button
               type="button"
-              className="nb-system-btn"
-              onClick={onOpenBrandSystem}
-              title="Open original NEBTRA Brand Identity System v2.0"
-            >
-              Brand System <ArrowUpRight size={13} />
-            </button>
-
-            <button
-              type="button"
               className="nb-theme-btn"
               onClick={onToggleTheme}
               aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
@@ -234,16 +223,6 @@ export const NebtraLandingPage: React.FC<NebtraLandingPageProps> = ({
             <ArrowUpRight size={14} />
           </a>
         ))}
-        <button
-          type="button"
-          onClick={() => {
-            setMobileMenuOpen(false);
-            onOpenBrandSystem();
-          }}
-        >
-          <span>Open Brand System v2.0</span>
-          <ArrowUpRight size={14} />
-        </button>
       </nav>
 
       <main>
@@ -359,7 +338,7 @@ export const NebtraLandingPage: React.FC<NebtraLandingPageProps> = ({
                   NEBTRA is a student software agency engineered around a structured workflow and shared-revenue model. Instead of shipping bloated templates or decorative mockups, we build focused software products that solve real operational bottlenecks.
                 </p>
                 <p>
-                  Every visual rule in this demo comes directly from our Brand Identity System: Alabaster studio canvas (#F4F3EF), Obsidian OS ink (#111214), Titanium telemetry metadata (#A3A8B0), and one decisive Signal Coral accent (#FF4D2A).
+                  Every interface token follows our Swiss technical visual language: Alabaster studio canvas (#F4F3EF), Obsidian OS ink (#111214), Titanium telemetry metadata (#A3A8B0), and one decisive Signal Coral accent (#FF4D2A).
                 </p>
               </div>
             </div>
@@ -443,7 +422,7 @@ export const NebtraLandingPage: React.FC<NebtraLandingPageProps> = ({
                       <strong>{submitted.topic}</strong> ({submitted.email}) passed client-side validation.
                     </p>
                     <p>
-                      This is a front-end demo on the <code>test</code> branch — no message was sent to a backend server yet.
+                      This is a front-end demo preview — no message was sent to a backend server yet.
                     </p>
                     <button
                       type="button"
@@ -532,7 +511,7 @@ export const NebtraLandingPage: React.FC<NebtraLandingPageProps> = ({
                 )}
               </div>
 
-              {/* Right: Direct Studio Info + Brand System Link */}
+              {/* Right: Direct Studio Info */}
               <div>
                 <div className="nb-direct-card">
                   <div className="nb-direct-row">
@@ -554,16 +533,8 @@ export const NebtraLandingPage: React.FC<NebtraLandingPageProps> = ({
                 </div>
 
                 <p className="nb-direct-note">
-                  Want to inspect the original logo geometry inspector, WCAG contrast lab, motion studio reel, and OS telemetry workbench?
+                  Have a product scope or technical brief ready? Share a paragraph on the left and we will map the architecture and fastest delivery path.
                 </p>
-
-                <button
-                  type="button"
-                  className="nb-cta-btn is-outline"
-                  onClick={onOpenBrandSystem}
-                >
-                  Open Brand System v2.0 <ArrowUpRight size={14} />
-                </button>
               </div>
             </div>
 
@@ -586,9 +557,9 @@ export const NebtraLandingPage: React.FC<NebtraLandingPageProps> = ({
         <div className="nb-footer-inner">
           <span>NEBTRA · Student Software Agency</span>
           <span>Structured Workflow · Shared Ventures</span>
-          <button type="button" className="nb-footer-link" onClick={onOpenBrandSystem}>
-            Brand System v2.0 <ArrowUpRight size={12} />
-          </button>
+          <a href="#stage" className="nb-footer-link">
+            Back to top <ArrowUpRight size={12} />
+          </a>
           <span className="nb-footer-right">nebtra.tech · @nebtra</span>
         </div>
       </footer>

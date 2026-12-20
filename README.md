@@ -1,14 +1,11 @@
-# NEBTRA — Brand Identity System & OS Telemetry (`v2.0`)
+# NEBTRA — Demo Landing Page
 
-Interactive brand identity showcase and live OS telemetry workbench for **NEBTRA** (`STUDENT SOFTWARE AGENCY • AI TOOLS & CUSTOM WEB APPS`).
+Interactive, Swiss editorial demo landing page for **NEBTRA** (`STUDENT SOFTWARE AGENCY • AI TOOLS & CUSTOM WEB APPS`).
 
 ## Highlights
-- **Exact PSD Logo Fidelity (`nebtra-logo.psd`)**: Mathematically exact 4-polygon inline SVG icon mark paired with PSD-extracted high-precision wordmark (`NEBTRA`) and tagline (`TECH SOLUTIONS ▪ SOFTWARE AGENCY`) masks that adapt cleanly across **Light Theme (Alabaster `#F4F3EF`)** and **Dark Theme (Obsidian `#111214`)**.
-- **Logo System & Geometric Construction Inspector**: Interactive `Grid Guides`, `Clearspace 1x`, `Explode 4 Layers`, 4 brand surface test canvases, and 1-click SVG export for all 4 official variations.
-- **Canonical Color Palette & WCAG Contrast Lab**: Copyable HEX/RGB/HSL/CSS tokens (`#111214`, `#F4F3EF`, `#FF4D2A`, `#A3A8B0`, `#1E2024`) with a live WCAG AA/AAA contrast checker.
-- **Typography System**: Swiss Neo-Grotesque (`Hanken Grotesk`) + `JetBrains Mono` (`tabular-nums`) with an interactive live type playground and hierarchy scale.
-- **Brand Patterns & Collateral**: Interactive generative network mesh canvas, faceted isometric deployment texture, 3D flippable matte cotton business cards with Signal Coral edges, studio signage, and agency notebook/pass mockups.
-- **Interactive Controls & NEBTRA OS Telemetry**: Live-bound buttons, segmented mode switcher, feature toggles (including a viewport-wide `64px` Swiss grid overlay), precision sliders, CLI command console, real-time SVG signal waveform, Core Team `[01/05]` cluster node matrix, and live event stream.
+- **Sticky 4-Scene Pixel-Physics Stage (`#stage`)**: Real-time mathematical `<canvas>` engine (`49×41` logical grid) morphing across 4 NEBTRA scenes (`01 Identity`, `02 Architecture`, `03 AI Systems`, `04 Ownership`) with cursor repulsion, damped spring physics, and `prefers-reduced-motion` support.
+- **Editorial Scrollable Flow**: Manifesto with exact PSD mark blueprint, 2×2 hairline Principles grid, 4-step Process + verified metrics strip, underline Contact brief form (client-side demo preview), onboarding strip, and persistent 4-column footer.
+- **Dual Theme Support**: Light (`#F4F3EF` Alabaster) ↔ Dark (`#111214` Obsidian) with Signal Coral (`#FF4D2A`) accent and `T` keyboard shortcut.
 
 ## Run Locally
 
@@ -22,5 +19,3 @@ npm run dev
 ```bash
 npm run build
 ```
-
-See [DESIGN.md](./DESIGN.md) for full brand guidelines, color tokens, typography rules, and logo coordinates.
