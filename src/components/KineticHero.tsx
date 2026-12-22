@@ -103,16 +103,19 @@ export const KineticHero: React.FC<KineticHeroProps> = ({ theme }) => {
 
       <div className="container">
         <div className="hero-footer-strip fade-lift fade-delay-3">
-          <div className="hero-proof-group">
+          <div className="hero-proof-group" aria-label="NEBTRA studio highlights">
             <div className="proof-stat">
+              <span className="proof-index" aria-hidden="true">01</span>
               <span className="proof-num">5</span>
               <span className="proof-label">Core engineers, zero layers</span>
             </div>
             <div className="proof-stat">
+              <span className="proof-index" aria-hidden="true">02</span>
               <span className="proof-num">4–7 wks</span>
               <span className="proof-label">Typical v1 launch window</span>
             </div>
-            <div className="proof-stat">
+            <div className="proof-stat proof-stat-wide">
+              <span className="proof-index" aria-hidden="true">03</span>
               <span className="proof-num">2 models</span>
               <span className="proof-label">Shared Venture or Fixed Sprint</span>
             </div>
