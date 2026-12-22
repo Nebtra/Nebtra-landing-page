@@ -57,6 +57,7 @@ export const KineticHero: React.FC<KineticHeroProps> = ({ theme }) => {
           pointerEvents: 'none',
         }}
       />
+      <div className="hero-bg-grid" aria-hidden="true" />
       <div className="hero-grain" aria-hidden="true" />
 
       <div className="container hero-inner">
@@ -115,17 +116,6 @@ export const KineticHero: React.FC<KineticHeroProps> = ({ theme }) => {
               <span className="proof-num">2 models</span>
               <span className="proof-label">Shared Venture or Fixed Sprint</span>
             </div>
-          </div>
-
-          <div style={{ display: 'flex', alignItems: 'center', gap: '20px', flexWrap: 'wrap' }}>
-            <a href="./nebtra-glass.html" className="glass-hero-link">
-              <span>3D Smoked-Glass Hero</span>
-              <IconArrowUpRight size={13} />
-            </a>
-            <a href="#capabilities" className="hero-scroll-hint">
-              <span>Scroll to explore</span>
-              <span aria-hidden="true">↓</span>
-            </a>
           </div>
         </div>
       </div>

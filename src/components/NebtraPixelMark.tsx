@@ -82,8 +82,8 @@ function pointInPoly(px: number, py: number, poly: [number, number][]): boolean 
 
 function buildMarkParticles(animateEntry: boolean): PixelParticle[] {
   const out: PixelParticle[] = [];
-  // Centered mark inside the 49x41 grid (matches the live Nebtra-landing-page proportions)
-  const scale = 31 / 180;
+  // Enlarged mark inside the 49x41 grid with balanced breathing margin
+  const scale = 36 / 180;
   const markW = 185 * scale;
   const markH = 180 * scale;
   const padX = (COLS - markW) / 2;
@@ -176,7 +176,7 @@ export const NebtraPixelMark: React.FC<NebtraPixelMarkProps> = ({ theme }) => {
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const cell = Math.max(5, Math.floor(Math.min((width * 0.96) / COLS, (height * 0.94) / ROWS)));
+      const cell = Math.max(5, Math.floor(Math.min((width * 0.98) / COLS, (height * 0.98) / ROWS)));
       const offsetX = Math.floor((width - COLS * cell) / 2);
       const offsetY = Math.floor((height - ROWS * cell) / 2);
       metricsRef.current = { width, height, cell, offsetX, offsetY };
@@ -218,12 +218,12 @@ export const NebtraPixelMark: React.FC<NebtraPixelMarkProps> = ({ theme }) => {
           ? {
               ink: '#F4F3EF',
               accent: '#FF4D2A',
-              grid: 'rgba(244, 243, 239, 0.06)',
+              grid: 'rgba(244, 243, 239, 0.08)',
             }
           : {
               ink: '#111214',
               accent: '#FF4D2A',
-              grid: 'rgba(17, 18, 20, 0.065)',
+              grid: 'rgba(17, 18, 20, 0.085)',
             };
 
       const sq = Math.max(2, cell - (cell >= 8 ? 1 : 0.6));
