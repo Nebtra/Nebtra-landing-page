@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { FAQ_ITEMS } from '../data/content';
+import Reveal from './Reveal';
 
 /**
  * Contained FAQ Accordion adapted from 21st.dev @boardui/accordion (id 45610)
@@ -15,6 +16,7 @@ export const FaqSection: React.FC = () => {
       aria-labelledby="faq-heading"
     >
       <div className="container">
+        <Reveal>
         <div className="faq-layout">
           <div>
             <p className="eyebrow-label">FAQ</p>
@@ -77,6 +79,7 @@ export const FaqSection: React.FC = () => {
             })}
           </div>
         </div>
+        </Reveal>
       </div>
     </section>
   );

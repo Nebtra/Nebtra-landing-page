@@ -41,9 +41,11 @@ export interface PartnershipOption {
 }
 
 export interface TeamRole {
+  index: string;
   initials: string;
   role: string;
   focus: string;
+  deliverable: string;
 }
 
 export const BRAND = {
@@ -269,29 +271,39 @@ export interface FaqItem {
 
 export const CORE_TEAM: TeamRole[] = [
   {
+    index: '01',
     initials: 'SA',
     role: 'Systems Architect',
     focus: 'Product scoping, database design, API boundaries, and engineering quality reviews.',
+    deliverable: 'Spec & Architecture',
   },
   {
+    index: '02',
     initials: 'AI',
     role: 'AI & LLM Engineer',
     focus: 'Production model routing, retrieval pipelines, evals, and inference cost control.',
+    deliverable: 'AI Pipelines & Evals',
   },
   {
+    index: '03',
     initials: 'FS',
     role: 'Product Engineer',
     focus: 'End-to-end web features, auth, billing flows, and high-throughput SaaS apps.',
+    deliverable: 'Core Web Platforms',
   },
   {
+    index: '04',
     initials: 'DS',
     role: 'Design Engineer',
     focus: 'Art-directed interfaces, fluid motion, design systems, and crisp accessibility.',
+    deliverable: 'UI & Design System',
   },
   {
+    index: '05',
     initials: 'OP',
     role: 'Infra & Quality',
     focus: 'Automated CI/CD, real-time monitoring, visual QA, and zero-downtime releases.',
+    deliverable: 'Deploy & Telemetry',
   },
 ];
 

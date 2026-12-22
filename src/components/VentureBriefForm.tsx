@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { BRAND } from '../data/content';
 import { IconArrowUpRight, IconCheck, IconCopy } from './Icons';
+import Reveal from './Reveal';
 
 export type ModelChoice = 'Shared Revenue' | 'Fixed Build' | 'Not Sure Yet';
 type ProjectTrack = 'Custom Web App' | 'AI Tool / LLM System' | 'Full Venture';
@@ -84,6 +85,7 @@ export const VentureBriefForm: React.FC<VentureBriefFormProps> = ({
       style={{ borderTop: '1px solid var(--border-subtle)' }}
     >
       <div className="container">
+        <Reveal>
         <div className="brief-grid">
           <div>
             <p className="eyebrow-label">Start a Conversation</p>
@@ -245,9 +247,19 @@ export const VentureBriefForm: React.FC<VentureBriefFormProps> = ({
                   </div>
 
                   <div className="field-group field-full">
-                    <label htmlFor="brief-summary" className="field-label">
-                      Tell us about your idea *
-                    </label>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 12 }}>
+                      <label htmlFor="brief-summary" className="field-label">
+                        Tell us about your idea *
+                      </label>
+                      <span
+                        className="brief-char-count"
+                        data-ready={summary.trim().length >= 20}
+                      >
+                        {summary.trim().length >= 20
+                          ? `${summary.trim().length} chars · Ready`
+                          : `${summary.trim().length} / 20 min`}
+                      </span>
+                    </div>
                     <textarea
                       id="brief-summary"
                       className="field-control"
@@ -291,6 +303,7 @@ export const VentureBriefForm: React.FC<VentureBriefFormProps> = ({
             )}
           </div>
         </div>
+        </Reveal>
       </div>
     </section>
   );

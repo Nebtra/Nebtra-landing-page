@@ -188,7 +188,11 @@ export const NebtraPixelMark: React.FC<NebtraPixelMarkProps> = ({ theme }) => {
       startTimeRef.current = performance.now();
     }
 
-    const observer = new ResizeObserver(measure);
+    let resizeRaf = 0;
+    const observer = new ResizeObserver(() => {
+      if (resizeRaf) cancelAnimationFrame(resizeRaf);
+      resizeRaf = requestAnimationFrame(measure);
+    });
     observer.observe(canvas);
 
     const drawGrid = (ox: number, oy: number, cell: number, color: string) => {
@@ -294,6 +298,7 @@ export const NebtraPixelMark: React.FC<NebtraPixelMarkProps> = ({ theme }) => {
 
     return () => {
       cancelAnimationFrame(rafId);
+      if (resizeRaf) cancelAnimationFrame(resizeRaf);
       observer.disconnect();
       mq.removeEventListener('change', onMqChange);
     };

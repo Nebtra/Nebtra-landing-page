@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { PROCESS_STEPS } from '../data/content';
+import Reveal from './Reveal';
 
 export const WorkflowInspector: React.FC = () => {
   const [activeIndex, setActiveIndex] = useState<number>(0);
@@ -9,18 +10,21 @@ export const WorkflowInspector: React.FC = () => {
   return (
     <section className="studio-section" id="process" aria-labelledby="process-heading">
       <div className="container">
-        <div className="section-intro">
-          <div>
-            <p className="eyebrow-label">Process</p>
-            <h2 className="section-heading" id="process-heading">
-              Four clear steps from idea to live product.
-            </h2>
+        <Reveal>
+          <div className="section-intro">
+            <div>
+              <p className="eyebrow-label">Process</p>
+              <h2 className="section-heading" id="process-heading">
+                Four clear steps from idea to live product.
+              </h2>
+            </div>
+            <p className="section-copy">
+              No hidden development sprints or endless discovery decks. Click any phase to see exactly what ships and how we verify quality.
+            </p>
           </div>
-          <p className="section-copy">
-            No hidden development sprints or endless discovery decks. Click any phase to see exactly what ships and how we verify quality.
-          </p>
-        </div>
+        </Reveal>
 
+        <Reveal delay={80}>
         <div className="process-rail" role="tablist" aria-label="Nebtra delivery steps">
           <div className="process-track-line" aria-hidden="true">
             <div
@@ -124,6 +128,7 @@ export const WorkflowInspector: React.FC = () => {
             </div>
           </div>
         </div>
+        </Reveal>
       </div>
     </section>
   );

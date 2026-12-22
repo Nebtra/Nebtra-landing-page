@@ -9,6 +9,7 @@ import { PartnershipSection } from './components/PartnershipSection';
 import { FaqSection } from './components/FaqSection';
 import { VentureBriefForm, type ModelChoice } from './components/VentureBriefForm';
 import { NebtraMark } from './components/NebtraMark';
+import Reveal from './components/Reveal';
 
 export const App: React.FC = () => {
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
@@ -46,7 +47,7 @@ export const App: React.FC = () => {
       <Header theme={theme} onToggleTheme={toggleTheme} />
 
       <main>
-        {/* Show-stopping Kinetic Hero with React Bits SideRays */}
+        {/* Approved Hero with React Bits SideRays & Interactive 49x41 Pixel Mark */}
         <KineticHero theme={theme} />
 
         {/* Editorial Infinite Marquee Band */}
@@ -77,32 +78,35 @@ export const App: React.FC = () => {
         {/* Shared Venture vs Fixed Sprint Switcher */}
         <PartnershipSection onSelectModelForBrief={setPreferredModel} />
 
-        {/* Core 5-Engineer Studio Strip */}
+        {/* Core 5-Engineer Architectural Roster */}
         <section className="studio-section" id="team" aria-labelledby="team-heading">
           <div className="container">
-            <div className="section-intro">
-              <div>
-                <p className="eyebrow-label">The Core Team</p>
-                <h2 className="section-heading" id="team-heading">
-                  Five builders. Zero account layers.
-                </h2>
+            <Reveal>
+              <div className="section-intro">
+                <div>
+                  <p className="eyebrow-label">The Core Team</p>
+                  <h2 className="section-heading" id="team-heading">
+                    Five builders. Zero account layers.
+                  </h2>
+                </div>
+                <p className="section-copy">
+                  You collaborate directly with the engineers shipping your code — combining systems architecture, applied AI, product engineering, design craft, and infrastructure rigor.
+                </p>
               </div>
-              <p className="section-copy">
-                You collaborate directly with the engineers shipping your code — combining systems architecture, applied AI, product engineering, design craft, and infrastructure rigor.
-              </p>
-            </div>
+            </Reveal>
 
-            <div className="team-strip">
-              {CORE_TEAM.map((member) => (
-                <article key={member.initials} className="team-tile">
-                  <div className="team-avatar" aria-hidden="true">
-                    {member.initials}
-                  </div>
-                  <h3 className="team-tile-role">{member.role}</h3>
-                  <p className="team-tile-desc">{member.focus}</p>
-                </article>
-              ))}
-            </div>
+            <Reveal delay={80}>
+              <div className="team-roster" role="list">
+                {CORE_TEAM.map((member) => (
+                  <article key={member.index} className="roster-row" role="listitem">
+                    <span className="roster-index">{member.index}</span>
+                    <h3 className="roster-role">{member.role}</h3>
+                    <p className="roster-focus">{member.focus}</p>
+                    <span className="roster-tag">{member.deliverable}</span>
+                  </article>
+                ))}
+              </div>
+            </Reveal>
           </div>
         </section>
 
@@ -135,8 +139,7 @@ export const App: React.FC = () => {
                 <li><a href="#process">Process</a></li>
                 <li><a href="#partner">Partnership Models</a></li>
                 <li><a href="#faq">FAQ</a></li>
-                <li><a href="./nebtra-glass.html">3D Glass Hero ↗</a></li>
-                <li><a href="#brief">Start a Venture</a></li>
+                <li><a href="#brief">Contact</a></li>
               </ul>
             </div>
 
@@ -157,7 +160,13 @@ export const App: React.FC = () => {
 
           <div className="footer-meta-bar">
             <span>© {new Date().getFullYear()} NEBTRA Studio. All rights reserved.</span>
-            <span>Structured Workflow · Shared Ventures · Press T for {theme === 'light' ? 'Dark' : 'Light'} Mode</span>
+            <div className="footer-meta-right">
+              <span>Press T for {theme === 'light' ? 'Dark' : 'Light'} Mode</span>
+              <a href="#top" className="back-top-pill" aria-label="Back to top">
+                <span>Top</span>
+                <span aria-hidden="true">↑</span>
+              </a>
+            </div>
           </div>
         </div>
       </footer>

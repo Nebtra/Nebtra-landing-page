@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { PARTNERSHIP_OPTIONS, type PartnershipOption } from '../data/content';
 import { IconArrowUpRight } from './Icons';
+import Reveal from './Reveal';
 
 interface PartnershipSectionProps {
   onSelectModelForBrief: (model: 'Shared Revenue' | 'Fixed Build') => void;
@@ -25,32 +26,35 @@ export const PartnershipSection: React.FC<PartnershipSectionProps> = ({
       aria-labelledby="partner-heading"
     >
       <div className="container">
-        <div className="section-intro">
-          <div>
-            <p className="eyebrow-label">Partnership Models</p>
-            <h2 className="section-heading" id="partner-heading">
-              Pick the alignment that fits your venture.
-            </h2>
-          </div>
+        <Reveal>
+          <div className="section-intro">
+            <div>
+              <p className="eyebrow-label">Partnership Models</p>
+              <h2 className="section-heading" id="partner-heading">
+                Pick the alignment that fits your venture.
+              </h2>
+            </div>
 
-          <div style={{ justifySelf: 'start' }}>
-            <div className="sliding-switch" role="tablist" aria-label="Partnership options">
-              {PARTNERSHIP_OPTIONS.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={item.id === selected}
-                  className="switch-btn"
-                  onClick={() => setSelected(item.id)}
-                >
-                  {item.name}
-                </button>
-              ))}
+            <div style={{ justifySelf: 'start' }}>
+              <div className="sliding-switch" role="tablist" aria-label="Partnership options">
+                {PARTNERSHIP_OPTIONS.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={item.id === selected}
+                    className="switch-btn"
+                    onClick={() => setSelected(item.id)}
+                  >
+                    {item.name}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
-        </div>
+        </Reveal>
 
+        <Reveal delay={80}>
         <div key={option.id} className="partner-card" role="tabpanel">
           <div>
             <span
@@ -103,6 +107,7 @@ export const PartnershipSection: React.FC<PartnershipSectionProps> = ({
             </p>
           </div>
         </div>
+        </Reveal>
       </div>
     </section>
   );
