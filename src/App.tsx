@@ -144,11 +144,6 @@ export const App: React.FC = () => {
               <h3 className="footer-heading">Connect</h3>
               <ul className="footer-list">
                 <li><a href={`mailto:${BRAND.email}`}>{BRAND.email}</a></li>
-                <li>
-                  <a href={BRAND.identityUrl} target="_blank" rel="noreferrer">
-                    Brand Identity v2.0 ↗
-                  </a>
-                </li>
                 <li style={{ color: 'var(--ink-faint)' }}>{BRAND.location}</li>
               </ul>
             </div>

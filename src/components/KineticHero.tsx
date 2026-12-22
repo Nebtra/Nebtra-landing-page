@@ -61,44 +61,44 @@ export const KineticHero: React.FC<KineticHeroProps> = ({ theme }) => {
       <div className="hero-grain" aria-hidden="true" />
 
       <div className="container hero-inner">
-        <div className="hero-copy-col">
-          <h1 className="hero-display">
-            <span className="line-mask">
-              <span className="line-reveal">Structured Workflow,</span>
+        <h1 className="hero-display hero-area-heading">
+          <span className="line-mask">
+            <span className="line-reveal">Structured Workflow,</span>
+          </span>
+          <span className="line-mask">
+            <span className="line-reveal reveal-delay-1 hero-display-coral">
+              Shared Ventures.
             </span>
-            <span className="line-mask">
-              <span className="line-reveal reveal-delay-1 hero-display-coral">
-                Shared Ventures.
-              </span>
-            </span>
-          </h1>
-
-          <p className="hero-subcopy fade-lift fade-delay-1">
-            NEBTRA is a software agency turning business ideas into custom web applications and AI tools — engineered with precision, built alongside founders.
-          </p>
-
-          <div className="hero-cta-row fade-lift fade-delay-2">
-            <a
-              ref={magRef}
-              href="#brief"
-              className="cta-pill cta-primary"
-              onPointerMove={handleMagneticMove}
-              onPointerLeave={handleMagneticLeave}
-            >
-              <span>Pitch Your Idea</span>
-              <span className="cta-arrow">
-                <IconArrowUpRight size={16} />
-              </span>
-            </a>
-
-            <a href="#work" className="cta-pill cta-ghost">
-              <span>Explore Work</span>
-            </a>
-          </div>
-        </div>
+          </span>
+        </h1>
 
         {/* Exact Interactive 49×41 Pixel Logo Mark from nebtra.github.io/Nebtra-landing-page/ */}
-        <NebtraPixelMark theme={theme} />
+        <div className="hero-area-mark">
+          <NebtraPixelMark theme={theme} />
+        </div>
+
+        <p className="hero-subcopy hero-area-subcopy fade-lift fade-delay-1">
+          NEBTRA is a software agency turning business ideas into custom web applications and AI tools — engineered with precision, built alongside founders.
+        </p>
+
+        <div className="hero-cta-row hero-area-ctas fade-lift fade-delay-2">
+          <a
+            ref={magRef}
+            href="#brief"
+            className="cta-pill cta-primary"
+            onPointerMove={handleMagneticMove}
+            onPointerLeave={handleMagneticLeave}
+          >
+            <span>Pitch Your Idea</span>
+            <span className="cta-arrow">
+              <IconArrowUpRight size={16} />
+            </span>
+          </a>
+
+          <a href="#work" className="cta-pill cta-ghost">
+            <span>Explore Work</span>
+          </a>
+        </div>
       </div>
 
       <div className="container">

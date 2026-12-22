@@ -13,6 +13,7 @@ const NAV_LINKS = [
   { label: 'Work', href: '#work' },
   { label: 'Process', href: '#process' },
   { label: 'Partner', href: '#partner' },
+  { label: 'Contact', href: '#brief' },
 ];
 
 export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme }) => {
