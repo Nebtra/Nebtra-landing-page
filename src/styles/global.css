@@ -1464,6 +1464,222 @@ section[id] {
   flex-shrink: 0;
 }
 
+/* Mobile Process Option 3 — Swipeable Snap Carousel (active <= 900px) */
+.process-mobile-carousel {
+  display: none;
+}
+
+.process-snap-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.process-snap-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.process-snap-dot {
+  height: 6px;
+  width: 18px;
+  border-radius: var(--radius-pill);
+  border: none;
+  padding: 0;
+  background-color: var(--border-strong);
+  cursor: pointer;
+  transition:
+    width 280ms var(--ease-spring),
+    background-color var(--dur-fast) var(--ease-out);
+}
+
+.process-snap-dot[aria-selected="true"] {
+  width: 34px;
+  background-color: var(--accent);
+}
+
+.process-snap-hint {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-faint);
+  letter-spacing: 0.02em;
+}
+
+.process-snap-track {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  margin-inline: calc(-1 * var(--container-pad));
+  padding: 4px var(--container-pad) 16px;
+  scroll-padding-left: var(--container-pad);
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.process-snap-track::-webkit-scrollbar {
+  display: none;
+}
+
+.process-snap-card {
+  flex: 0 0 min(85%, 380px);
+  scroll-snap-align: start;
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  padding: 22px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+.process-snap-card.is-active {
+  border-color: rgba(255, 77, 42, 0.45);
+}
+
+.snap-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.snap-card-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: var(--bg-elevated);
+  color: var(--ink-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.process-snap-card.is-active .snap-card-badge {
+  background-color: var(--accent);
+  color: #FFFFFF;
+}
+
+.snap-card-time {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-faint);
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+}
+
+.snap-card-title {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  margin: 0 0 8px;
+  color: var(--ink-primary);
+}
+
+.snap-card-summary {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.56;
+  color: var(--ink-muted);
+}
+
+.snap-card-outcome {
+  margin-top: 14px;
+  padding: 8px 13px;
+  font-size: 12.5px;
+}
+
+.snap-card-subhead {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin: 0 0 8px;
+}
+
+.snap-card-list {
+  gap: 8px;
+}
+
+.snap-card-list li {
+  font-size: 13.5px;
+  line-height: 1.44;
+  gap: 9px;
+}
+
+.snap-card-list .list-dot {
+  width: 5px;
+  height: 5px;
+  margin-top: 7px;
+}
+
+.process-snap-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.process-snap-count {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.process-snap-arrows {
+  display: flex;
+  gap: 8px;
+}
+
+.snap-arrow-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-press) var(--ease-out);
+}
+
+.snap-arrow-btn:active:not(:disabled) {
+  transform: scale(0.93);
+}
+
+.snap-arrow-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.snap-arrow-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
 /* ==========================================================================
    Partnership Switcher (Shared Venture vs Fixed Sprint)
    ========================================================================== */
@@ -1941,12 +2157,11 @@ textarea.field-control {
     grid-column: span 12;
     min-height: auto;
   }
-  .process-rail {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-  }
-  .process-track-line {
+  .process-desktop-only {
     display: none;
+  }
+  .process-mobile-carousel {
+    display: block;
   }
 }
 
@@ -2007,9 +2222,6 @@ textarea.field-control {
   }
   .work-metrics-row {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .process-rail {
-    grid-template-columns: 1fr;
   }
   .hero-proof-group {
     grid-template-columns: repeat(2, minmax(0, 1fr));
