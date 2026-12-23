@@ -2,6 +2,7 @@ import React, { useRef } from 'react';
 import { IconArrowUpRight } from './Icons';
 import SideRays from './SideRays';
 import NebtraPixelMark from './NebtraPixelMark';
+import { FocusRevealText } from './FocusRevealText';
 
 interface KineticHeroProps {
   theme: 'light' | 'dark';
@@ -62,16 +63,13 @@ export const KineticHero: React.FC<KineticHeroProps> = ({ theme }) => {
       <div className="hero-grain" aria-hidden="true" />
 
       <div className="container hero-inner">
-        <h1 className="hero-display hero-area-heading">
-          <span className="line-mask">
-            <span className="line-reveal">Structured Workflow,</span>
-          </span>
-          <span className="line-mask">
-            <span className="line-reveal reveal-delay-1 hero-display-coral">
-              Shared Ventures.
-            </span>
-          </span>
-        </h1>
+        <FocusRevealText
+          className="hero-display hero-area-heading"
+          lines={[
+            { text: 'Structured Workflow,' },
+            { text: 'Shared Ventures.', className: 'hero-display-coral' },
+          ]}
+        />
 
         {/* Exact Interactive 49×41 Pixel Logo Mark from nebtra.github.io/Nebtra-landing-page/ */}
         <div className="hero-area-mark">

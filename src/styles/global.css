@@ -67,19 +67,53 @@ section[id] {
   font-variant-numeric: tabular-nums;
 }
 
-/* Scroll-Reveal Choreography */
+/* Scroll-Reveal Choreography (UberDesigner optical blur-to-sharp entrance) */
 .scroll-reveal {
   opacity: 0;
   transform: translate3d(0, 18px, 0);
+  filter: blur(4px);
   transition:
-    opacity 620ms var(--ease-spring),
-    transform 620ms var(--ease-spring);
-  will-change: opacity, transform;
+    opacity 640ms var(--ease-spring),
+    transform 640ms var(--ease-spring),
+    filter 640ms var(--ease-spring);
+  will-change: opacity, transform, filter;
 }
 
 .scroll-reveal.is-visible {
   opacity: 1;
   transform: translate3d(0, 0, 0);
+  filter: blur(0px);
+}
+
+/* Visually hidden helper for accessible FocusRevealText */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.focus-reveal-root {
+  display: block;
+}
+
+.focus-reveal-line {
+  display: block;
+}
+
+.focus-reveal-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.focus-reveal-char {
+  display: inline-block;
+  will-change: opacity, transform, filter;
 }
 
 /* ==========================================================================
@@ -344,31 +378,77 @@ section[id] {
 }
 
 .nav-links {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
+}
+
+/* UberDesigner Spotlight-Tabs inspired sliding glass pill + Signal Coral top beam */
+.nav-spotlight-pill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    transform 340ms var(--ease-spring),
+    width 320ms var(--ease-spring),
+    opacity 200ms var(--ease-out);
+  z-index: 0;
+  overflow: hidden;
+}
+
+[data-theme="dark"] .nav-spotlight-pill {
+  background-color: rgba(255, 255, 255, 0.07);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 0 22px rgba(255, 77, 42, 0.16);
+}
+
+.nav-spotlight-pill[data-visible="true"] {
+  opacity: 1;
+}
+
+.nav-spotlight-beam {
+  position: absolute;
+  top: 0;
+  left: 16%;
+  right: 16%;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  box-shadow: 0 2px 12px rgba(255, 77, 42, 0.55);
 }
 
 .nav-item {
+  position: relative;
+  z-index: 1;
   font-size: 14px;
   font-weight: 500;
   color: var(--ink-muted);
   padding: 8px 14px;
   border-radius: var(--radius-pill);
-  transition:
-    color var(--dur-fast) var(--ease-out),
-    background-color var(--dur-fast) var(--ease-out);
+  transition: color var(--dur-fast) var(--ease-out);
 }
 
-.nav-item:hover {
+.nav-item:hover,
+.nav-item.is-lit {
   color: var(--ink-primary);
-  background-color: var(--bg-elevated);
 }
 
 .nav-item.is-active {
   color: var(--ink-primary);
-  background-color: var(--bg-elevated);
   font-weight: 600;
+}
+
+.mobile-sheet .nav-item.is-active {
+  background-color: var(--bg-elevated);
 }
 
 .nav-progress-bar {
@@ -391,30 +471,136 @@ section[id] {
   gap: 8px;
 }
 
-.theme-orb {
-  width: 40px;
-  height: 40px;
+/* UberDesigner Lens-Switch inspired tactile Light/Dark frosted glass toggle */
+.lens-theme-switch {
+  position: relative;
+  width: 62px;
+  height: 36px;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: linear-gradient(180deg, var(--bg-elevated) 0%, var(--bg-surface) 100%);
+  box-shadow:
+    inset 0 1px 3px rgba(17, 18, 20, 0.1),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out),
+    transform var(--dur-press) var(--ease-out);
+}
+
+[data-theme="dark"] .lens-theme-switch {
+  background: linear-gradient(180deg, #101216 0%, #1B1E24 100%);
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.lens-theme-switch:hover {
+  border-color: rgba(255, 77, 42, 0.55);
+}
+
+.lens-theme-switch:active {
+  transform: scale(0.95);
+}
+
+.lens-track-filament {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: 50%;
+  height: 2px;
+  border-radius: 999px;
+  transform: translateY(-50%);
+  background: linear-gradient(90deg, var(--accent), rgba(255, 77, 42, 0.12));
+  opacity: 0.45;
+  transition: opacity 280ms var(--ease-out), transform 340ms var(--ease-spring);
+}
+
+.lens-theme-switch[data-mode="dark"] .lens-track-filament {
+  background: linear-gradient(90deg, rgba(255, 77, 42, 0.18), var(--accent));
+  opacity: 0.85;
+  box-shadow: 0 0 10px rgba(255, 77, 42, 0.65);
+}
+
+.lens-track-icons {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 5px;
+  pointer-events: none;
+}
+
+.lens-glyph {
+  display: inline-flex;
+  color: var(--ink-faint);
+  opacity: 0.55;
+  transition: opacity var(--dur-fast) ease;
+}
+
+.lens-glyph.is-lit {
+  opacity: 0;
+}
+
+.lens-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
-  border: 1px solid var(--border-subtle);
-  background-color: var(--bg-surface);
+  background: radial-gradient(circle at 32% 28%, #FFFFFF 0%, #ECEAE4 68%, #DFDDD5 100%);
   color: var(--ink-primary);
+  border: 1px solid rgba(17, 18, 20, 0.14);
+  box-shadow:
+    0 3px 8px rgba(17, 18, 20, 0.18),
+    inset 0 1px 1px rgba(255, 255, 255, 0.9),
+    inset 0 -2px 4px rgba(255, 77, 42, 0.16);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  cursor: pointer;
+  z-index: 2;
+  transform: translate3d(0, 0, 0);
   transition:
-    transform var(--dur-press) var(--ease-out),
-    border-color var(--dur-fast) var(--ease-out),
-    background-color var(--dur-fast) var(--ease-out);
+    transform 360ms var(--ease-spring),
+    background 260ms ease,
+    box-shadow 260ms ease,
+    color 220ms ease;
 }
 
-.theme-orb:hover {
-  border-color: var(--border-strong);
-  background-color: var(--bg-elevated);
+.lens-theme-switch[data-mode="dark"] .lens-knob {
+  transform: translate3d(26px, 0, 0);
+  background: radial-gradient(circle at 34% 28%, #343844 0%, #1C1F26 68%, #13151A 100%);
+  color: #FF8266;
+  border-color: rgba(255, 130, 102, 0.42);
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.6),
+    0 0 12px rgba(255, 77, 42, 0.35),
+    inset 0 1px 1px rgba(255, 255, 255, 0.24),
+    inset 0 -2px 5px rgba(255, 77, 42, 0.35);
 }
 
-.theme-orb:active {
-  transform: scale(0.92);
+.lens-knob-sheen {
+  position: absolute;
+  top: 3px;
+  left: 6px;
+  width: 10px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.65);
+  filter: blur(0.6px);
+  pointer-events: none;
+}
+
+[data-theme="dark"] .lens-knob-sheen {
+  background: rgba(255, 255, 255, 0.26);
 }
 
 .mobile-menu-trigger {
@@ -2417,6 +2603,138 @@ textarea.field-control {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   margin-top: 24px;
+  transition:
+    background-color 280ms var(--ease-out),
+    border-color 280ms var(--ease-out);
+}
+
+.email-pill-card[data-copied="true"] {
+  border-color: rgba(22, 163, 74, 0.45);
+  background-color: rgba(22, 163, 74, 0.08);
+}
+
+/* UberDesigner Feedback Patterns — Copy tooltip, validation shake, valid check, progress button */
+.copy-feedback-anchor {
+  position: relative;
+  display: inline-flex;
+}
+
+.copy-float-tip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translate3d(-50%, 6px, 0) scale(0.92);
+  padding: 5px 10px;
+  border-radius: 8px;
+  background-color: var(--ink-primary);
+  color: var(--ink-inverted);
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    opacity 180ms var(--ease-out),
+    transform 240ms var(--ease-spring);
+  z-index: 4;
+}
+
+.copy-float-tip[data-show="true"] {
+  opacity: 1;
+  transform: translate3d(-50%, 0, 0) scale(1);
+}
+
+.copy-pill-btn[data-copied="true"] {
+  border-color: rgba(22, 163, 74, 0.5);
+  color: var(--status-ok);
+}
+
+.field-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.field-input-wrap .field-control {
+  width: 100%;
+  padding-right: 40px;
+}
+
+.field-valid-badge {
+  position: absolute;
+  right: 12px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: rgba(22, 163, 74, 0.14);
+  color: var(--status-ok);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  animation: fadeLift 220ms var(--ease-spring) both;
+}
+
+@keyframes fieldShake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  20% { transform: translate3d(-5px, 0, 0); }
+  45% { transform: translate3d(4px, 0, 0); }
+  70% { transform: translate3d(-2.5px, 0, 0); }
+  88% { transform: translate3d(1.5px, 0, 0); }
+}
+
+.field-group.is-shaking {
+  animation: fieldShake 360ms var(--ease-out);
+}
+
+.field-group.is-invalid .field-control {
+  border-color: var(--status-error);
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14);
+}
+
+.brief-error-banner {
+  margin: 14px 0 0;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background-color: rgba(220, 38, 38, 0.08);
+  border: 1px solid rgba(220, 38, 38, 0.25);
+  font-size: 13.5px;
+  color: var(--status-error);
+  font-weight: 500;
+  animation: fadeLift 220ms var(--ease-spring) both;
+}
+
+@keyframes btnSpin {
+  to { transform: rotate(360deg); }
+}
+
+.btn-spinner {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: btnSpin 620ms linear infinite;
+}
+
+.progress-submit-btn.is-ready {
+  background-color: var(--status-ok);
+  color: #FFFFFF;
+}
+
+.progress-submit-btn.is-ready::before {
+  display: none;
+}
+
+/* Subtle specular top edge polish across elevated cards */
+[data-theme="dark"] .plate,
+[data-theme="dark"] .process-detail-card,
+[data-theme="dark"] .brief-card,
+[data-theme="dark"] .partner-blueprint,
+[data-theme="dark"] .accordion-tray {
+  box-shadow:
+    var(--shadow-card),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
 }
 
 .brief-confirm-pre {

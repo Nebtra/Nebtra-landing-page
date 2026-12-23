@@ -51,6 +51,7 @@
 /* Light Mode — Default (Warm Alabaster Studio Paper) */
 :root,
 [data-theme="light"] {
+  color-scheme: light;
   --bg-canvas: #F4F3EF;
   --bg-surface: #FFFFFF;
   --bg-elevated: #ECEAE4;
@@ -91,6 +92,7 @@
 
 /* Dark Mode — Deep Obsidian Atelier */
 [data-theme="dark"] {
+  color-scheme: dark;
   --bg-canvas: #111214;
   --bg-surface: #17191E;
   --bg-elevated: #1E2024;
