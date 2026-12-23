@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { IconArrowUpRight } from './Icons';
 import SideRays from './SideRays';
 import NebtraPixelMark from './NebtraPixelMark';
@@ -10,6 +10,24 @@ interface KineticHeroProps {
 
 export const KineticHero: React.FC<KineticHeroProps> = ({ theme }) => {
   const magRef = useRef<HTMLAnchorElement | null>(null);
+  const [isSmallScreen, setIsSmallScreen] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(max-width: 768px)').matches : false
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 768px)');
+    const onChange = (e: MediaQueryListEvent) => setIsSmallScreen(e.matches);
+    setIsSmallScreen(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  const isDark = theme === 'dark';
+  const rayIntensity = isSmallScreen ? (isDark ? 1.95 : 1.8) : isDark ? 2.55 : 2.35;
+  const rayGlow = isSmallScreen ? (isDark ? 1.2 : 1.05) : isDark ? 1.55 : 1.35;
+  const rayOpacity = isSmallScreen ? (isDark ? 0.8 : 0.68) : isDark ? 0.96 : 0.84;
+  const rayFalloff = isSmallScreen ? 1.48 : 1.25;
+  const rayDust = isSmallScreen ? (isDark ? 0.3 : 0.18) : isDark ? 0.38 : 0.22;
 
   const handleMagneticMove = (e: React.PointerEvent<HTMLAnchorElement>) => {
     const btn = magRef.current;
@@ -35,23 +53,23 @@ export const KineticHero: React.FC<KineticHeroProps> = ({ theme }) => {
       {/* React Bits WebGL2 SideRays tuned to NEBTRA Signal Coral & Alabaster/Obsidian */}
       <SideRays
         rayColor1="#FF4D2A"
-        rayColor2={theme === 'dark' ? '#FFA87A' : '#FF9E7A'}
-        blend={theme === 'dark' ? 0.42 : 0.36}
+        rayColor2={isDark ? '#FFA87A' : '#FF9E7A'}
+        blend={isDark ? 0.42 : 0.36}
         origin="top-right"
         speed={2.2}
-        intensity={theme === 'dark' ? 2.55 : 2.35}
+        intensity={rayIntensity}
         spread={2.15}
         density={5.2}
         sharpness={0.58}
         tilt={-6}
-        falloff={1.25}
-        glow={theme === 'dark' ? 1.55 : 1.35}
+        falloff={rayFalloff}
+        glow={rayGlow}
         saturation={1.12}
-        dust={theme === 'dark' ? 0.38 : 0.22}
+        dust={rayDust}
         followMouse={true}
         mouseInfluence={0.55}
         lightMode={theme === 'light'}
-        opacity={theme === 'dark' ? 0.96 : 0.84}
+        opacity={rayOpacity}
         style={{
           position: 'absolute',
           inset: 0,
