@@ -9,6 +9,7 @@ import { PartnershipSection } from './components/PartnershipSection';
 import { FaqSection } from './components/FaqSection';
 import { VentureBriefForm, type ModelChoice } from './components/VentureBriefForm';
 import { NebtraMark } from './components/NebtraMark';
+import { FooterMorphLogo } from './components/FooterMorphLogo';
 import Reveal from './components/Reveal';
 
 export const App: React.FC = () => {
@@ -152,6 +153,10 @@ export const App: React.FC = () => {
             </div>
           </div>
 
+          {/* Desktop (> 900px): Code-brackets to logo morph canvas */}
+          <FooterMorphLogo theme={theme} />
+
+          {/* Tablet & Mobile (<= 900px): Existing monumental wordmark preserved */}
           <div className="footer-monument" aria-hidden="true">
             <span>
               NEBTRA<span className="footer-monument-dot">.</span>
