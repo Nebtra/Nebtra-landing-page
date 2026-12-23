@@ -34,22 +34,23 @@ export const KineticHero: React.FC<KineticHeroProps> = ({ theme }) => {
       {/* React Bits WebGL2 SideRays tuned to NEBTRA Signal Coral & Alabaster/Obsidian */}
       <SideRays
         rayColor1="#FF4D2A"
-        rayColor2={theme === 'dark' ? '#FFB38A' : '#E8C3B2'}
-        blend={theme === 'dark' ? 0.42 : 0.35}
+        rayColor2={theme === 'dark' ? '#FFA87A' : '#FF9E7A'}
+        blend={theme === 'dark' ? 0.42 : 0.36}
         origin="top-right"
         speed={2.2}
-        intensity={theme === 'dark' ? 1.65 : 1.45}
-        spread={2.1}
+        intensity={theme === 'dark' ? 2.55 : 2.35}
+        spread={2.15}
         density={5.2}
-        sharpness={0.52}
+        sharpness={0.58}
         tilt={-6}
-        falloff={1.55}
-        glow={theme === 'dark' ? 1.05 : 0.85}
-        dust={theme === 'dark' ? 0.32 : 0.16}
+        falloff={1.25}
+        glow={theme === 'dark' ? 1.55 : 1.35}
+        saturation={1.12}
+        dust={theme === 'dark' ? 0.38 : 0.22}
         followMouse={true}
         mouseInfluence={0.55}
         lightMode={theme === 'light'}
-        opacity={theme === 'dark' ? 0.82 : 0.58}
+        opacity={theme === 'dark' ? 0.96 : 0.84}
         style={{
           position: 'absolute',
           inset: 0,
