@@ -195,23 +195,6 @@ export const NebtraPixelMark: React.FC<NebtraPixelMarkProps> = ({ theme }) => {
     });
     observer.observe(canvas);
 
-    const drawGrid = (ox: number, oy: number, cell: number, color: string) => {
-      ctx.strokeStyle = color;
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      for (let i = 0; i <= COLS; i++) {
-        const x = ox + i * cell + 0.5;
-        ctx.moveTo(x, oy);
-        ctx.lineTo(x, oy + ROWS * cell);
-      }
-      for (let j = 0; j <= ROWS; j++) {
-        const y = oy + j * cell + 0.5;
-        ctx.moveTo(ox, y);
-        ctx.lineTo(ox + COLS * cell, y);
-      }
-      ctx.stroke();
-    };
-
     let rafId = 0;
     let lastTime = performance.now();
 
@@ -222,17 +205,14 @@ export const NebtraPixelMark: React.FC<NebtraPixelMarkProps> = ({ theme }) => {
           ? {
               ink: '#F4F3EF',
               accent: '#FF4D2A',
-              grid: 'rgba(244, 243, 239, 0.08)',
             }
           : {
               ink: '#111214',
               accent: '#FF4D2A',
-              grid: 'rgba(17, 18, 20, 0.085)',
             };
 
       const sq = Math.max(2, cell - (cell >= 8 ? 1 : 0.6));
       ctx.clearRect(0, 0, width, height);
-      drawGrid(offsetX, offsetY, cell, palette.grid);
 
       if (reducedRef.current) {
         for (const p of particlesRef.current) {
